@@ -12,7 +12,7 @@ python3 -m http.server 8000
 
 ## Layout
 
-- `index.html` + `css/styles.css` + `js/main.js` — portfolio/CV. Bilingual via `data-es`/`data-en` attributes; `main.js` toggles them (localStorage `language`, default `es`; also `theme`). PDF export is client-side in `main.js`.
+- `index.html` + `css/styles.css` + `js/main.js` — portfolio/CV. Bilingual via `data-es`/`data-en` attributes; `main.js` toggles them (localStorage `language`, default `es`; also `theme`). PDF export is `js/cv-print.js` + `css/cv-print.css`: builds a two-column A4 CV (`#cv-print`) from the page content and calls `window.print()` ("Save as PDF"); preview it on screen with `/?cv` or `/?cv=en`. Skill tags and the detailed-vs-earlier experience cutoff are constants at the top of `cv-print.js`.
 - Eight self-contained Reveal.js talk decks, each with its own `index.html`, `css/`, `js/deck.js`, `assets/` and `vendor/`:
   - `como-deje-de-programar-y-empece-a-orquestar/` — opencode/orchestration talk. `charla-opencode/` is only a redirect stub to this path.
   - `memoria-persistente-chatbots-telegram/` — Telegram + LangChain/LangGraph + MongoDB memory talk.
