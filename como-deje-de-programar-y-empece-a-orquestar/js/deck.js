@@ -64,6 +64,7 @@ const resolve = (el) => {
 
 /* -------- contadores animados -------- */
 const PRINT = /print-pdf/.test(location.search);
+if (PRINT) document.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
 function setFinal(el) { el.textContent = fmt(resolve(el), el.dataset.fmt); el.dataset.done = "1"; }
 function animateCounts(scope) {
   scope.querySelectorAll("[data-count]").forEach((el) => {

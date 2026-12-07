@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Static personal site for GitHub Pages (`joseamaya.github.io`). No build, test, lint, or package manager. Push to `master` deploys the repo root as-is.
+Static personal site for GitHub Pages (`joseamaya.github.io`). No build step or package manager: the files are served as-is. Push to `master` deploys the repo root and runs the dependency-free checks in `.github/workflows/validate.yml`.
 
 ## Preview
 
@@ -9,6 +9,15 @@ Pages reference absolute paths (`/images/...`, `/como-deje-de-programar-y-empece
 ```
 python3 -m http.server 8000
 ```
+
+## Validation
+
+```bash
+python3 scripts/check_site.py
+for f in js/*.js */js/*.js; do node --check "$f"; done
+```
+
+`check_site.py` verifies local references, duplicate IDs, image `alt` attributes and `rel="noopener"` on `target="_blank"` links. CI runs the same checks.
 
 ## Layout
 

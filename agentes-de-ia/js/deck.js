@@ -1,6 +1,7 @@
 /* Deck interactivo — Agentes de IA · José Miguel Amaya */
 const D = window.DECK;
 const PRINT = /print|export/.test(location.search);
+if (PRINT) document.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
 
 document.querySelectorAll("section.pad").forEach((sec) => {
   const f = document.createElement("div");

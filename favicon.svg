@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="José Miguel Amaya">
+  <rect width="64" height="64" rx="12" fill="#0d1117"/>
+  <rect x="6" y="6" width="52" height="52" rx="8" fill="none" stroke="#30363d" stroke-width="2"/>
+  <circle cx="15" cy="15" r="2.5" fill="#f85149"/>
+  <circle cx="23" cy="15" r="2.5" fill="#d29922"/>
+  <circle cx="31" cy="15" r="2.5" fill="#3fb950"/>
+  <path d="M14 30l9 9-9 9" fill="none" stroke="#39d353" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 48h16" fill="none" stroke="#58a6ff" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -8,26 +8,64 @@
     <meta name="author" content="José Miguel Amaya Camacho">
     
     <title>José Miguel Amaya - Full Stack Engineer</title>
-    
+    <link rel="canonical" href="https://joseamaya.github.io/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" as="image" href="/images/photo.jpg" fetchpriority="high">
+    <meta name="theme-color" content="#0d1117" id="theme-color">
+
+    <!-- Social preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="José Miguel Amaya - Full Stack Engineer">
+    <meta property="og:description" content="Desarrollador backend con experiencia avanzada en Python, especializado en crear soluciones escalables e integrar IA y LLMs en aplicaciones de alto impacto.">
+    <meta property="og:url" content="https://joseamaya.github.io/">
+    <meta property="og:site_name" content="José Miguel Amaya">
+    <meta property="og:locale" content="es_PE">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="José Miguel Amaya - Full Stack Engineer">
+    <meta name="twitter:description" content="Desarrollador backend · Python · IA y LLMs.">
+
     <!-- Preload critical resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- Modern Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/cv-print.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "José Miguel Amaya Camacho",
+        "url": "https://joseamaya.github.io/",
+        "jobTitle": "Backend Developer",
+        "email": "mailto:miguel.amaya99@gmail.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Piura",
+            "addressCountry": "PE"
+        },
+        "sameAs": [
+            "https://github.com/joseamaya",
+            "https://www.linkedin.com/in/miguelamaya99/",
+            "https://twitter.com/jamayac99",
+            "https://www.youtube.com/channel/UCMr-MS5fqUMzzc82MnUlGow",
+            "https://slides.com/miguelamaya"
+        ]
+    }
+    </script>
 </head>
 <body>
     <!-- Matrix Background Effect -->
     <div class="matrix-bg"></div>
     
     <!-- Theme Toggle -->
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema">
-        <i class="fas fa-moon" id="theme-icon"></i>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar a tema claro" aria-pressed="false">
+        <i class="fas fa-sun" id="theme-icon"></i>
     </button>
 
     <!-- Language Toggle -->
@@ -53,9 +91,9 @@
             <div class="terminal-title">joseamaya@portfolio:~$</div>
         </div>
         <div class="header-content fade-in">
-            <img src="/images/photo.jpg" alt="José Miguel Amaya" class="profile-image">
+            <img src="/images/photo.jpg" alt="José Miguel Amaya" class="profile-image" width="120" height="120" fetchpriority="high" decoding="async">
             <h1 class="terminal-cursor">José Miguel Amaya Camacho</h1>
-            <p class="subtitle" data-es="Desarrollador backend | Especialista en Python | Entusiasta de IA y LLM" data-en="Backend Developer | Python Specialist | AI & LLM Enthusiast">Backend Developer | Python Specialist | AI & LLM Enthusiast</p>
+            <p class="subtitle" data-es="Desarrollador backend | Especialista en Python | Entusiasta de IA y LLM" data-en="Backend Developer | Python Specialist | AI & LLM Enthusiast">Desarrollador backend | Especialista en Python | Entusiasta de IA y LLM</p>
             <div class="location">
                 <span class="terminal-prompt">$</span>
                 <span class="terminal-command">whoami</span>
@@ -75,7 +113,7 @@
                         <div class="card-icon">
                             <i class="fas fa-terminal"></i>
                         </div>
-                        <h3 class="card-title" data-es="Contacto" data-en="Contact">Contacto</h3>
+                        <h2 class="card-title" data-es="Contacto" data-en="Contact">Contacto</h2>
                     </div>
                     
                     <div class="terminal-line">
@@ -86,7 +124,7 @@
                     <div class="terminal-line">
                         <span class="terminal-prompt-symbol">&gt;</span>
                         <span class="terminal-command-text">role:</span>
-                        <span class="terminal-argument" data-es="Desarrollador backend con experiencia avanzada en Python" data-en="Backend Developer | Python Specialist | AI & LLM Enthusiast">Desarrollador backend con experiencia avanzada en Python</span>
+                        <span class="terminal-argument" data-es="Desarrollador backend con experiencia avanzada en Python" data-en="Backend developer with advanced Python experience">Desarrollador backend con experiencia avanzada en Python</span>
                     </div>
                     <div class="terminal-line">
                         <span class="terminal-prompt-symbol">&gt;</span>
@@ -113,7 +151,7 @@
                         <div class="card-icon">
                             <i class="fas fa-code"></i>
                         </div>
-                        <h3 class="card-title" data-es="Habilidades" data-en="Skills">Habilidades</h3>
+                        <h2 class="card-title" data-es="Habilidades" data-en="Skills">Habilidades</h2>
                     </div>
                     
                     <div class="terminal-line">
@@ -199,12 +237,12 @@
                         <div class="card-icon">
                             <i class="fas fa-people-group"></i>
                         </div>
-                        <h3 class="card-title" data-es="Comunidades & Charlas" data-en="Communities & Talks">Comunidades & Charlas</h3>
+                        <h2 class="card-title" data-es="Comunidades & Charlas" data-en="Communities & Talks">Comunidades & Charlas</h2>
                     </div>
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Fundador" data-en="Founder">Fundador</h4>
+                                <h3 class="experience-title" data-es="Fundador" data-en="Founder">Fundador</h3>
                                 <p class="experience-company" data-es="Comunidad Piurana de Software Libre VICUX" data-en="VICUX - Piura Free Software Community">Comunidad Piurana de Software Libre VICUX</p>
                             </div>
                             <span class="experience-date">2010 - Presente</span>
@@ -216,7 +254,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Fundador" data-en="Founder">Fundador</h4>
+                                <h3 class="experience-title" data-es="Fundador" data-en="Founder">Fundador</h3>
                                 <p class="experience-company" data-es="Comunidad de programadores Python Piura" data-en="Python Piura">Comunidad de programadores Python Piura</p>
                             </div>
                             <span class="experience-date">2012 - Presente</span>
@@ -228,7 +266,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Fundador" data-en="Founder">Fundador</h4>
+                                <h3 class="experience-title" data-es="Fundador" data-en="Founder">Fundador</h3>
                                 <p class="experience-company" data-es="Comunidad Piura AI" data-en="Piura AI">Comunidad Piura AI</p>
                             </div>
                             <span class="experience-date">2019 - Presente</span>
@@ -240,8 +278,8 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Charlas y presentaciones" data-en="Talks & Presentations">Charlas y presentaciones</h4>
-                                <p class="experience-company"><a href="https://slides.com/miguelamaya" target="_blank" data-es="https://slides.com/miguelamaya" data-en="https://slides.com/miguelamaya">https://slides.com/miguelamaya</a></p>
+                                <h3 class="experience-title" data-es="Charlas y presentaciones" data-en="Talks & Presentations">Charlas y presentaciones</h3>
+                                <p class="experience-company"><a href="https://slides.com/miguelamaya" target="_blank" rel="noopener noreferrer" data-es="https://slides.com/miguelamaya" data-en="https://slides.com/miguelamaya">https://slides.com/miguelamaya</a></p>
                             </div>
                             <span class="experience-date">Varias fechas</span>
                         </div>
@@ -252,7 +290,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h4>
+                                <h3 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h3>
                                 <p class="experience-company" data-es="Panel Piura AI · AI for Devs — “Cómo dejé de programar y empecé a orquestar”" data-en="Panel Piura AI · AI for Devs — “How I stopped programming and started orchestrating”">Panel Piura AI · AI for Devs — “Cómo dejé de programar y empecé a orquestar”</p>
                             </div>
                             <span class="experience-date">3 oct 2026</span>
@@ -265,7 +303,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h4>
+                                <h3 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h3>
                                 <p class="experience-company" data-es="Python Piura · Piura AI — “Arquitectura de Memoria Persistente para Chatbots en Telegram usando MongoDB”" data-en="Python Piura · Piura AI — “Persistent Memory Architecture for Telegram Chatbots using MongoDB”">Python Piura · Piura AI — “Arquitectura de Memoria Persistente para Chatbots en Telegram usando MongoDB”</p>
                             </div>
                             <span class="experience-date">nov 2025</span>
@@ -278,7 +316,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h4>
+                                <h3 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h3>
                                 <p class="experience-company" data-es="Python Piura · Piura AI — “Introducción a LangChain”" data-en="Python Piura · Piura AI — “Introduction to LangChain”">Python Piura · Piura AI — “Introducción a LangChain”</p>
                             </div>
                             <span class="experience-date">2026</span>
@@ -291,7 +329,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h4>
+                                <h3 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h3>
                                 <p class="experience-company" data-es="GDG Piura · Full Day de Comunidades — “Agentes de IA: qué son, cómo funcionan y cómo construirlos”" data-en="GDG Piura · Community Full Day — “AI Agents: what they are, how they work and how to build them”">GDG Piura · Full Day de Comunidades — “Agentes de IA: qué son, cómo funcionan y cómo construirlos”</p>
                             </div>
                             <span class="experience-date">9 oct 2026</span>
@@ -304,7 +342,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h4>
+                                <h3 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h3>
                                 <p class="experience-company" data-es="Python Piura · Piura AI — “Introducción a FastAPI”" data-en="Python Piura · Piura AI — “Introduction to FastAPI”">Python Piura · Piura AI — “Introducción a FastAPI”</p>
                             </div>
                             <span class="experience-date">2026</span>
@@ -317,7 +355,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h4>
+                                <h3 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h3>
                                 <p class="experience-company" data-es="Python Piura · Piura AI — “Arquitecturas multitenant en Python”" data-en="Python Piura · Piura AI — “Multitenant Architectures in Python”">Python Piura · Piura AI — “Arquitecturas multitenant en Python”</p>
                             </div>
                             <span class="experience-date">2026</span>
@@ -330,7 +368,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h4>
+                                <h3 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h3>
                                 <p class="experience-company" data-es="Python Piura · Piura AI — “Introducción a Django REST Framework”" data-en="Python Piura · Piura AI — “Introduction to Django REST Framework”">Python Piura · Piura AI — “Introducción a Django REST Framework”</p>
                             </div>
                             <span class="experience-date">2026</span>
@@ -343,7 +381,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h4>
+                                <h3 class="experience-title" data-es="Ponente" data-en="Speaker">Ponente</h3>
                                 <p class="experience-company" data-es="Python Piura · Piura AI — “Introducción a Django”" data-en="Python Piura · Piura AI — “Introduction to Django”">Python Piura · Piura AI — “Introducción a Django”</p>
                             </div>
                             <span class="experience-date">2026</span>
@@ -361,7 +399,7 @@
                         <div class="card-icon">
                             <i class="fas fa-language"></i>
                         </div>
-                        <h3 class="card-title" data-es="Idiomas" data-en="Languages">Idiomas</h3>
+                        <h2 class="card-title" data-es="Idiomas" data-en="Languages">Idiomas</h2>
                     </div>
                     
                     <div class="terminal-line">
@@ -400,7 +438,7 @@
                         <div class="card-icon">
                             <i class="fas fa-user"></i>
                         </div>
-                        <h3 class="card-title" data-es="Acerca de mí" data-en="About Me">Acerca de mí</h3>
+                        <h2 class="card-title" data-es="Acerca de mí" data-en="About Me">Acerca de mí</h2>
                     </div>
                     
                     <div class="terminal-line">
@@ -433,7 +471,7 @@
                         <div class="card-icon">
                             <i class="fas fa-briefcase"></i>
                         </div>
-                        <h3 class="card-title" data-es="Experiencia Laboral" data-en="Work Experience">Experiencia Laboral</h3>
+                        <h2 class="card-title" data-es="Experiencia Laboral" data-en="Work Experience">Experiencia Laboral</h2>
                     </div>
                     
                     <div class="terminal-line">
@@ -710,13 +748,13 @@
                         <div class="card-icon">
                             <i class="fas fa-graduation-cap"></i>
                         </div>
-                        <h3 class="card-title" data-es="Educación" data-en="Education">Educación</h3>
+                        <h2 class="card-title" data-es="Educación" data-en="Education">Educación</h2>
                     </div>
                     
                         <div class="experience-item">
                             <div class="experience-header">
                                     <div>
-                                        <h4 class="experience-title" data-es="Maestría en Ciencias con mención en: Matemática Aplicada" data-en="Master's in Science, specialization in Applied Mathematics">Maestría en Ciencias con mención en: Matemática Aplicada</h4>
+                                        <h3 class="experience-title" data-es="Maestría en Ciencias con mención en: Matemática Aplicada" data-en="Master's in Science, specialization in Applied Mathematics">Maestría en Ciencias con mención en: Matemática Aplicada</h3>
                                         <p class="experience-company">Universidad Nacional de Piura</p>
                                     </div>
                                     <span class="experience-date">2023 - 2024</span>
@@ -726,7 +764,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Ingeniería Informática" data-en="Computer Engineering">Ingeniería Informática</h4>
+                                <h3 class="experience-title" data-es="Ingeniería Informática" data-en="Computer Engineering">Ingeniería Informática</h3>
                                 <p class="experience-company">Universidad Nacional de Piura</p>
                             </div>
                             <span class="experience-date">2004 - 2009</span>
@@ -736,7 +774,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Educación Secundaria" data-en="Secondary Education">Educación Secundaria</h4>
+                                <h3 class="experience-title" data-es="Educación Secundaria" data-en="Secondary Education">Educación Secundaria</h3>
                                 <p class="experience-company">I.E San Pedro - Cancas</p>
                             </div>
                             <span class="experience-date">1999 - 2003</span>
@@ -746,7 +784,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title" data-es="Educación Primaria" data-en="Primary Education">Educación Primaria</h4>
+                                <h3 class="experience-title" data-es="Educación Primaria" data-en="Primary Education">Educación Primaria</h3>
                                 <p class="experience-company">I.E José Olaya Balandra</p>
                             </div>
                             <span class="experience-date">1993 - 1998</span>
@@ -760,13 +798,13 @@
                         <div class="card-icon">
                             <i class="fas fa-code-branch"></i>
                         </div>
-                        <h3 class="card-title" data-es="Proyectos Personales" data-en="Personal Projects">Proyectos Personales</h3>
+                        <h2 class="card-title" data-es="Proyectos Personales" data-en="Personal Projects">Proyectos Personales</h2>
                     </div>
 
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title">edades-del-peru</h4>
+                                <h3 class="experience-title">edades-del-peru</h3>
                                 <p class="experience-company">
                                     <a href="https://github.com/joseamaya/edades-del-peru" target="_blank" rel="noopener">
                                         <i class="fab fa-github"></i> <span data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
@@ -785,7 +823,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title">el-despertar-del-sol</h4>
+                                <h3 class="experience-title">el-despertar-del-sol</h3>
                                 <p class="experience-company">
                                     <a href="https://github.com/joseamaya/el-despertar-del-sol" target="_blank" rel="noopener">
                                         <i class="fab fa-github"></i> <span data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
@@ -801,7 +839,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title">ciudades-sagradas</h4>
+                                <h3 class="experience-title">ciudades-sagradas</h3>
                                 <p class="experience-company">
                                     <a href="https://github.com/joseamaya/ciudades-sagradas" target="_blank" rel="noopener">
                                         <i class="fab fa-github"></i> <span data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
@@ -820,7 +858,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title">rio-piura-atlas</h4>
+                                <h3 class="experience-title">rio-piura-atlas</h3>
                                 <p class="experience-company">
                                     <a href="https://github.com/joseamaya/rio-piura-atlas" target="_blank" rel="noopener">
                                         <i class="fab fa-github"></i> <span data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
@@ -839,7 +877,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title">radar-dengue-peru</h4>
+                                <h3 class="experience-title">radar-dengue-peru</h3>
                                 <p class="experience-company">
                                     <a href="https://github.com/joseamaya/radar-dengue-peru" target="_blank" rel="noopener">
                                         <i class="fab fa-github"></i> <span data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
@@ -858,7 +896,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title">kamay</h4>
+                                <h3 class="experience-title">kamay</h3>
                                 <p class="experience-company">
                                     <a href="https://github.com/joseamaya/kamay" target="_blank" rel="noopener">
                                         <i class="fab fa-github"></i> <span data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
@@ -877,7 +915,7 @@
                     <div class="experience-item">
                         <div class="experience-header">
                             <div>
-                                <h4 class="experience-title">pdfeate</h4>
+                                <h3 class="experience-title">pdfeate</h3>
                                 <p class="experience-company">
                                     <a href="https://github.com/joseamaya/pdfeate" target="_blank" rel="noopener">
                                         <i class="fab fa-github"></i> <span data-es="Ver en GitHub" data-en="View on GitHub">Ver en GitHub</span>
@@ -909,16 +947,16 @@
         </div>
         
         <div class="social-links">
-            <a href="https://twitter.com/jamayac99" class="social-link" target="_blank" aria-label="Twitter">
+            <a href="https://twitter.com/jamayac99" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
                 <i class="fab fa-twitter"></i>
             </a>
-            <a href="https://github.com/joseamaya" class="social-link" target="_blank" aria-label="GitHub">
+            <a href="https://github.com/joseamaya" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i class="fab fa-github"></i>
             </a>
-            <a href="https://www.linkedin.com/in/miguelamaya99/" class="social-link" target="_blank" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/miguelamaya99/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <i class="fab fa-linkedin"></i>
             </a>
-            <a href="https://www.youtube.com/channel/UCMr-MS5fqUMzzc82MnUlGow" class="social-link" target="_blank" aria-label="YouTube">
+            <a href="https://www.youtube.com/channel/UCMr-MS5fqUMzzc82MnUlGow" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
                 <i class="fab fa-youtube"></i>
             </a>
             <a href="https://joseamaya.github.io/" class="social-link" target="_blank" rel="noopener" aria-label="Website">

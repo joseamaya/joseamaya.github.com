@@ -1,81 +1,132 @@
-// Theme toggle functionality
-function toggleTheme() {
-    const body = document.body;
-    const themeIcon = document.getElementById('theme-icon');
-    const currentTheme = body.getAttribute('data-theme');
-    
-    if (currentTheme === 'dark') {
-        body.removeAttribute('data-theme');
-        themeIcon.className = 'fas fa-moon';
-        localStorage.setItem('theme', 'light');
-    } else {
-        body.setAttribute('data-theme', 'dark');
-        themeIcon.className = 'fas fa-sun';
-        localStorage.setItem('theme', 'dark');
-    }
-}
-
-// Language toggle functionality
-function toggleLanguage() {
-    const body = document.body;
-    const languageText = document.getElementById('language-text');
-    const currentLanguage = body.getAttribute('data-lang') || 'es';
-    
-    if (currentLanguage === 'es') {
-        body.setAttribute('data-lang', 'en');
-        languageText.textContent = 'ES';
-        translatePage('en');
-        localStorage.setItem('language', 'en');
-    } else {
-        body.setAttribute('data-lang', 'es');
-        languageText.textContent = 'EN';
-        translatePage('es');
-        localStorage.setItem('language', 'es');
-    }
-}
-
-// Translation function
-function translatePage(language) {
-    const elements = document.querySelectorAll('[data-es][data-en]');
-    elements.forEach(element => {
-        if (language === 'en') {
-            element.textContent = element.getAttribute('data-en');
-        } else {
-            element.textContent = element.getAttribute('data-es');
+// Safe storage (localStorage can throw in private mode / disabled contexts)
+const storage = {
+    get(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (error) {
+            return null;
         }
-    });
-    
-    // Update PDF button aria-label
+    },
+    set(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (error) {
+            // Storage is optional: the page still works without persistence.
+        }
+    }
+};
+
+function currentTheme() {
+    return document.body.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function currentLanguage() {
+    return document.body.getAttribute('data-lang') === 'en' ? 'en' : 'es';
+}
+
+function updateThemeLabel() {
+    const button = document.querySelector('.theme-toggle');
+    if (!button) return;
+
+    const isLight = currentTheme() === 'light';
+    const labels = currentLanguage() === 'en'
+        ? { light: 'Switch to dark theme', dark: 'Switch to light theme' }
+        : { light: 'Cambiar a tema oscuro', dark: 'Cambiar a tema claro' };
+
+    button.setAttribute('aria-label', isLight ? labels.light : labels.dark);
+    button.setAttribute('aria-pressed', String(isLight));
+}
+
+// Apply the theme. The icon shows the action, not the current state.
+function applyTheme(theme, persist = false) {
+    const isLight = theme === 'light';
+
+    if (isLight) {
+        document.body.setAttribute('data-theme', 'light');
+    } else {
+        document.body.removeAttribute('data-theme');
+    }
+    document.documentElement.style.colorScheme = isLight ? 'light' : 'dark';
+
+    const themeColor = document.getElementById('theme-color');
+    if (themeColor) {
+        themeColor.setAttribute('content', isLight ? '#f6f8fa' : '#0d1117');
+    }
+
+    const themeIcon = document.getElementById('theme-icon');
+    if (themeIcon) {
+        themeIcon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+    }
+
+    updateThemeLabel();
+
+    if (persist) {
+        storage.set('theme', isLight ? 'light' : 'dark');
+    }
+}
+
+function toggleTheme() {
+    applyTheme(currentTheme() === 'light' ? 'dark' : 'light', true);
+}
+
+function updateControlLabels() {
+    const language = currentLanguage();
+
     const pdfButton = document.getElementById('pdf-button');
     if (pdfButton) {
         pdfButton.setAttribute('aria-label', language === 'en' ? 'Download CV in PDF' : 'Descargar CV en PDF');
     }
+
+    const languageButton = document.querySelector('.language-toggle');
+    if (languageButton) {
+        languageButton.setAttribute('aria-label', language === 'en' ? 'Change language' : 'Cambiar idioma');
+    }
+
+    updateThemeLabel();
 }
 
-// Load saved theme and language on page load
-document.addEventListener('DOMContentLoaded', function() {
-    const savedTheme = localStorage.getItem('theme');
-    const savedLanguage = localStorage.getItem('language') || 'es';
-    const themeIcon = document.getElementById('theme-icon');
+function translatePage(language) {
+    const lang = language === 'en' ? 'en' : 'es';
+
+    document.querySelectorAll('[data-es][data-en]').forEach(element => {
+        element.textContent = element.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+    });
+
+    updateControlLabels();
+}
+
+function applyLanguage(language, persist = false) {
+    const lang = language === 'en' ? 'en' : 'es';
+
+    document.body.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+
     const languageText = document.getElementById('language-text');
-    
-    // Load theme
-    if (savedTheme === 'dark') {
-        document.body.setAttribute('data-theme', 'dark');
-        themeIcon.className = 'fas fa-sun';
-    } else {
-        themeIcon.className = 'fas fa-moon';
+    if (languageText) {
+        languageText.textContent = lang === 'en' ? 'ES' : 'EN';
     }
-    
-    // Load language
-    document.body.setAttribute('data-lang', savedLanguage);
-    if (savedLanguage === 'en') {
-        languageText.textContent = 'ES';
-        translatePage('en');
-    } else {
-        languageText.textContent = 'EN';
-        translatePage('es');
+
+    translatePage(lang);
+
+    if (persist) {
+        storage.set('language', lang);
     }
+}
+
+function toggleLanguage() {
+    applyLanguage(currentLanguage() === 'es' ? 'en' : 'es', true);
+}
+
+// Restore saved preferences and wire up the scroll animations.
+document.addEventListener('DOMContentLoaded', function () {
+    const savedTheme = storage.get('theme');
+    const savedLanguage = storage.get('language') || 'es';
+
+    applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+    applyLanguage(savedLanguage);
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
 
     // Animate skill bars on scroll
     const observerOptions = {
@@ -108,12 +159,21 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Smooth scrolling for anchor links
+// Smooth scrolling for anchor links. Guard against non-selector hrefs.
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+    anchor.addEventListener('click', function (event) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+
+        let target;
+        try {
+            target = document.querySelector(href);
+        } catch (error) {
+            return;
+        }
+
         if (target) {
+            event.preventDefault();
             target.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'

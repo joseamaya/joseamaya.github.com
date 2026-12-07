@@ -1,5 +1,6 @@
 /* Deck — Introducción a Django · José Miguel Amaya */
 const PRINT = /print-pdf/.test(location.search);
+if (PRINT) document.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
 const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* -------- footer por slide -------- */

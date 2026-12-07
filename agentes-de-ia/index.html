@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentes de IA · José Miguel Amaya</title>
+<meta name="description" content="Qué son los agentes de IA, cómo funciona el bucle, las herramientas y la memoria, y cómo construirlos con LangChain y LangGraph. Charla de José Miguel Amaya (GDG Piura).">
+<link rel="canonical" href="https://joseamaya.github.io/agentes-de-ia/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agentes de IA · José Miguel Amaya">
+<meta property="og:description" content="El bucle del agente, las herramientas, la memoria y cómo construirlos con LangChain y LangGraph.">
+<meta property="og:url" content="https://joseamaya.github.io/agentes-de-ia/">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="vendor/reveal/reset.css">
 <link rel="stylesheet" href="vendor/reveal/reveal.css">
 <link rel="stylesheet" href="vendor/reveal/highlight-theme.css">
@@ -21,11 +29,11 @@
       <h1>Agentes de IA:<span class="two">qué son, cómo funcionan y cómo construirlos.</span></h1>
       <p class="sub">De un LLM que responde a un agente que actúa. Con LangChain y LangGraph.</p>
       <div class="who"><strong>José Miguel Amaya Camacho</strong><span>CTO &amp; Socio Fundador · Xprende Tech</span></div>
-      <img src="assets/gdg-logo.png" alt="GDG" style="width:150px;margin-top:16px;opacity:.95">
+      <img loading="lazy" decoding="async" src="assets/gdg-logo.png" alt="GDG" style="width:150px;margin-top:16px;opacity:.95">
     </div>
     <div class="right">
-      <img class="port" src="assets/cover-agent.jpg" alt="">
-      <img class="sky" src="assets/skyline.png" alt="">
+      <img loading="lazy" decoding="async" class="port" src="assets/cover-agent.webp" alt="">
+      <img loading="lazy" decoding="async" class="sky" src="assets/skyline.webp" alt="">
     </div>
   </div>
   <aside class="notes">
@@ -40,7 +48,7 @@
     <div class="kicker" style="color:var(--navy)">Quién les habla</div>
     <h2>José Miguel Amaya — 15+ años construyendo software</h2>
     <div class="grid g2" style="margin-top:20px;align-items:center;grid-template-columns:340px 1fr">
-      <img src="assets/miguel-square.png" alt="" style="width:100%;border-radius:14px;border:3px solid var(--cyan-l)">
+      <img loading="lazy" decoding="async" src="assets/miguel-square.webp" alt="" style="width:100%;border-radius:14px;border:3px solid var(--cyan-l)">
       <ul style="font-size:.62em;line-height:1.7;margin:0;padding-left:1.1em">
         <li>CTO y socio fundador de <strong>Xprende Tech</strong>; fundador de <strong>Piura AI</strong> y <strong>Python Piura</strong>.</li>
         <li>Construyo agentes conversacionales en producción: LangChain, LangGraph, RAG.</li>
@@ -147,7 +155,7 @@
     <div class="kicker">El corazón</div>
     <h2>El bucle del agente (ReAct)</h2>
     <p class="lead">El patrón clásico: razonar y actuar en un ciclo. Hoy el modelo lo hace con tool calling nativo.</p>
-    <img class="diagram" src="assets/diagram-loop.png" alt="El bucle del agente (ReAct)" style="max-height:400px">
+    <img loading="lazy" decoding="async" class="diagram" src="assets/diagram-loop.png" alt="El bucle del agente (ReAct)" style="max-height:400px">
     <p class="mt" style="color:var(--navy);font-weight:800;font-size:.6em">Es un ciclo, no una línea: el modelo decide el paso, la ejecución vive en tu código.</p>
   </div>
   <aside class="notes">
@@ -184,7 +192,7 @@
   <div class="pad">
     <div class="kicker">Cómo funciona · tool calling</div>
     <h2>El modelo propone; tu código ejecuta.</h2>
-    <img class="diagram" src="assets/diagram-toolcalling.png" alt="Tool calling" style="max-height:430px">
+    <img loading="lazy" decoding="async" class="diagram" src="assets/diagram-toolcalling.png" alt="Tool calling" style="max-height:430px">
     <p class="mt" style="color:var(--navy);font-weight:800;font-size:.6em">Esa separación es lo que hace al agente seguro: el modelo propone, tú dispones.</p>
   </div>
   <aside class="notes">
@@ -222,7 +230,7 @@
     <div class="kicker">Un turno, por dentro</div>
     <h2>"¿Cuánto vendimos en marzo?"</h2>
     <p class="lead">El modelo no sabe el dato: pide la herramienta, tu código consulta, y solo entonces responde.</p>
-    <img class="diagram" src="assets/diagram-turn.png" alt="Un turno por dentro" style="max-height:405px">
+    <img loading="lazy" decoding="async" class="diagram" src="assets/diagram-turn.png" alt="Un turno por dentro" style="max-height:405px">
     <p class="mt" style="color:var(--navy);font-weight:800;font-size:.55em">El modelo solo pidió la consulta; la ejecutó tu código, con tus permisos. Y si hace falta, encadena varias tools en el mismo turno.</p>
   </div>
   <aside class="notes">
@@ -457,7 +465,7 @@
   <div class="pad">
     <div class="kicker">LangGraph · control explícito</div>
     <h2>LangGraph: control cuando lo necesitas</h2>
-    <img class="diagram" src="assets/diagram-langgraph.png" alt="Grafo con estado de LangGraph" style="max-height:415px">
+    <img loading="lazy" decoding="async" class="diagram" src="assets/diagram-langgraph.png" alt="Grafo con estado de LangGraph" style="max-height:415px">
     <p class="mt" style="color:var(--navy);font-weight:800;font-size:.5em">create_agent cubre el 80%; baja a LangGraph cuando necesites este control. El detalle de cada pieza merece su propio espacio.</p>
   </div>
   <aside class="notes">
@@ -473,7 +481,7 @@
   <div class="pad">
     <div class="kicker">La recuperación (RAG)</div>
     <h2>La recuperación: responder con tus datos</h2>
-    <img class="diagram" src="assets/diagram-rag.png" alt="Pipeline de RAG" style="max-height:355px">
+    <img loading="lazy" decoding="async" class="diagram" src="assets/diagram-rag.png" alt="Pipeline de RAG" style="max-height:355px">
     <div class="card a-cyan" style="margin-top:18px;padding:22px 26px"><p style="color:var(--navy);font-size:.5em;font-weight:700;margin:0;line-height:1.55">La recuperación conecta al agente con tus datos: fragmentas los documentos, los guardas como embeddings en un índice y traes los fragmentos más parecidos. Cómo buscar bien merece su propio espacio.</p></div>
   </div>
   <aside class="notes">
@@ -489,7 +497,7 @@
   <div class="pad">
     <div class="kicker">Construir · el plano</div>
     <h2>El agente completo, de una pieza</h2>
-    <img class="diagram" src="assets/diagram-blueprint.png" alt="El agente completo: modelo y arnés" style="max-height:480px">
+    <img loading="lazy" decoding="async" class="diagram" src="assets/diagram-blueprint.png" alt="El agente completo: modelo y arnés" style="max-height:480px">
     <p class="mt" style="color:var(--navy);font-weight:800;font-size:.55em">Ese es el agente: el modelo y su arnés (instrucciones, herramientas, middleware y memoria). Lo demás —RAG, canales, observabilidad— se conecta alrededor.</p>
   </div>
   <aside class="notes">
